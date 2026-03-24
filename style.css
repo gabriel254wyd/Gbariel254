@@ -1,0 +1,550 @@
+/* === 1. RESET & BOX-SIZING === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* === 2. CSS CUSTOM PROPERTIES - NEW DESIGN === */
+:root {
+  /* New Color Palette - Vibrant & Modern */
+  --clr-primary:  #7C3AED;     /* Rich purple - main brand */
+  --clr-primary-dark: #6D28D9;  /* Darker purple for hover states */
+  --clr-accent:   #F59E0B;      /* Warm amber - highlights & buttons */
+  --clr-secondary: #10B981;     /* Emerald green - accent elements */
+  --clr-text:     #1F2937;      /* Dark gray for main text */
+  --clr-muted:    #6B7280;      /* Medium gray for secondary text */
+  --clr-bg:       #FAF5FF;      /* Light lavender background */
+  --clr-white:    #FFFFFF;
+  --clr-border:   #E9D5FF;      /* Soft purple border */
+  --clr-card-bg:  #FFFFFF;
+  --radius:       16px;         /* Larger, softer corners */
+  --radius-sm:    12px;
+  --shadow:       0 4px 20px rgba(124, 58, 237, 0.08);
+  --shadow-hover: 0 12px 30px rgba(124, 58, 237, 0.15);
+  --max-width:    1200px;
+  --transition:   all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === 3. BASE TYPOGRAPHY - NEW FONTS === */
+body {
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  font-weight: 400;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Remove any pseudo-elements that might be creating floating content */
+body::before,
+body::after {
+  display: none !important;
+  content: none !important;
+}
+
+h1 { 
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4rem); 
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-accent) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  clear: both;
+}
+
+h2 { 
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 2.2rem; 
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--clr-primary);
+  position: relative;
+  display: inline-block;
+  clear: both;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-secondary));
+  border-radius: 3px;
+}
+
+h3 { 
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.35rem; 
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  clear: both;
+}
+
+a { 
+  color: var(--clr-primary);
+  text-decoration: none;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--clr-accent);
+}
+
+img { 
+  max-width: 100%; 
+  height: auto; 
+  display: block; 
+}
+
+/* === 4. LAYOUT CONTAINER === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  clear: both;
+}
+
+/* === 5. SKIP LINK (accessibility) === */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--clr-primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  z-index: 9999;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+.skip-link:focus { top: 0; }
+
+/* === 6. HEADER + NAVIGATION - NEW DESIGN === */
+header {
+  background: rgba(124, 58, 237, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FCD34D 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  transition: var(--transition);
+}
+.logo:hover {
+  transform: scale(1.05);
+}
+nav ul { 
+  list-style: none; 
+  display: flex; 
+  gap: 2rem; 
+}
+nav a {
+  color: rgba(255,255,255,0.9);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  position: relative;
+}
+nav a::before {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-secondary));
+  transition: width 0.3s ease;
+}
+nav a:hover::before,
+nav a.active::before {
+  width: 100%;
+}
+nav a:hover, nav a.active {
+  color: white;
+}
+
+/* === 7. HERO SECTION - NEW DESIGN === */
+.hero {
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-dark) 100%);
+  color: white;
+  padding: 8rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path fill="rgba(255,255,255,0.05)" d="M100 0L200 200H0L100 0z"/></svg>');
+  background-size: 30px;
+  opacity: 0.1;
+  pointer-events: none;
+}
+.hero .accent { 
+  color: var(--clr-accent);
+  position: relative;
+  display: inline-block;
+}
+.hero .tagline {
+  font-size: 1.3rem;
+  font-weight: 500;
+  opacity: 0.9;
+  margin: 1rem 0 0.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+.hero p {
+  max-width: 620px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.hero-btns { 
+  display: flex; 
+  gap: 1.2rem; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+  position: relative;
+  z-index: 2;
+}
+
+/* === 8. BUTTONS - NEW DESIGN === */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background: linear-gradient(135deg, var(--clr-accent) 0%, #FBBF24 100%);
+  color: #1F2937;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+.btn:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(255,255,255,0.8);
+  color: white;
+  box-shadow: none;
+}
+.btn-outline:hover { 
+  border-color: var(--clr-accent);
+  background: rgba(245, 158, 11, 0.1);
+  transform: translateY(-2px);
+}
+
+/* === 9. PROJECT CARDS - NEW DESIGN === */
+.projects-section { 
+  padding: 5rem 0; 
+  position: relative;
+  clear: both;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+  position: relative;
+  z-index: 1;
+}
+.card {
+  background: var(--clr-card-bg);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  border: 1px solid var(--clr-border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--clr-primary), var(--clr-accent));
+  transition: var(--transition);
+}
+.card:hover { 
+  transform: translateY(-5px); 
+  box-shadow: var(--shadow-hover);
+  border-color: var(--clr-primary);
+}
+.card-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #EDE9FE 0%, #FEF3C7 100%);
+  color: var(--clr-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  width: fit-content;
+}
+.card h3 { 
+  font-size: 1.2rem; 
+  color: var(--clr-primary);
+  font-weight: 700;
+}
+.card p { 
+  font-size: 0.9rem; 
+  color: var(--clr-muted); 
+  flex: 1; 
+  line-height: 1.6;
+}
+.card-link { 
+  margin-top: auto; 
+  font-weight: 700; 
+  font-size: 0.9rem;
+  color: var(--clr-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-link::after {
+  content: '→';
+  transition: transform 0.3s ease;
+}
+.card-link:hover::after {
+  transform: translateX(4px);
+}
+
+/* Prevent any floating elements in the project section */
+.projects-section * {
+  position: relative;
+}
+
+/* === 10. ABOUT PAGE - NEW DESIGN === */
+.about-section { 
+  padding: 5rem 0; 
+  clear: both;
+}
+.profile-img { 
+  width: 180px; 
+  height: 180px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  margin-bottom: 1.5rem;
+  border: 4px solid var(--clr-white);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.2);
+  transition: var(--transition);
+}
+.profile-img:hover {
+  transform: scale(1.05);
+}
+.skills-list { 
+  list-style: none; 
+  padding: 0.5rem 0; 
+}
+.skills-list li { 
+  padding: 8px 0; 
+  border-bottom: 1px solid var(--clr-border); 
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.skills-list li::before { 
+  content: "⚡ "; 
+  color: var(--clr-accent); 
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  margin-top: 1.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+table th { 
+  background: linear-gradient(135deg, var(--clr-primary) 0%, var(--clr-primary-dark) 100%);
+  color: white; 
+  padding: 12px 16px; 
+  text-align: left;
+  font-weight: 600;
+}
+table td { 
+  padding: 10px 16px; 
+  border-bottom: 1px solid var(--clr-border); 
+  font-size: 0.9rem; 
+  background: var(--clr-white);
+}
+table tr:hover td {
+  background: var(--clr-bg);
+}
+
+/* === 11. CONTACT FORM - NEW DESIGN === */
+.contact-section { 
+  padding: 5rem 0; 
+  clear: both;
+}
+.contact-form { 
+  max-width: 680px; 
+  margin: 0 auto; 
+  background: var(--clr-white); 
+  padding: 3rem; 
+  border-radius: var(--radius); 
+  border: 1px solid var(--clr-border); 
+  box-shadow: var(--shadow-hover);
+}
+.form-group { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+  margin-bottom: 1.6rem; 
+}
+label { 
+  font-size: 0.9rem; 
+  font-weight: 600; 
+  color: var(--clr-text);
+  font-family: 'Poppins', sans-serif;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: var(--transition);
+  background: var(--clr-white);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1);
+}
+
+/* === 12. FOOTER - NEW DESIGN === */
+footer {
+  background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  margin-top: 5rem;
+  font-weight: 400;
+  clear: both;
+  position: relative;
+}
+
+/* === 13. UTILITY CLASSES TO PREVENT FLOATING ELEMENTS === */
+.clearfix::after {
+  content: "";
+  clear: both;
+  display: table;
+}
+
+/* Prevent any unwanted positioned elements */
+.position-relative {
+  position: relative;
+}
+
+/* Ensure all content stays within bounds */
+main, section, article, div {
+  position: relative;
+}
+
+/* Remove any potential floating pseudo-elements from sections */
+section::before,
+section::after,
+article::before,
+article::after {
+  display: none;
+}
+
+/* Fix for any emoji or icon that might be floating */
+img:not([src]), 
+[class*="emoji"], 
+[class*="icon"]:not(.btn i) {
+  display: none;
+}
+/* === 13. RESPONSIVE MEDIA QUERIES === */
+
+/* Tablet and above — 768px+ */
+@media (min-width: 768px) {
+  .about-grid {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .hero { padding: 8rem 1.5rem; }
+}
+
+/* Desktop — 1024px+ */
+@media (min-width: 1024px) {
+  .cards   { grid-template-columns: repeat(3, 1fr); }
+  .hero h1 { font-size: 4rem; }
+}
+
+/* Mobile only — collapse nav to centre-aligned column */
+@media (max-width: 599px) {
+  header .container {
+    flex-direction: column;
+    text-align: center;
+  }
+  nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .hero  { padding: 3.5rem 1rem; }
+  .contact-form { padding: 1.5rem; }
+}
+
+/* Print — hide navigation and buttons */
+@media print {
+  header, footer, .btn, .hero-btns { display: none; }
+  body { font-size: 12pt; color: black; background: white; }
+}

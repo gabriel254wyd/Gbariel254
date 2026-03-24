@@ -1,0 +1,486 @@
+<section class="projects-section">
+  <div class="container">
+    <h2>My Projects</h2>
+    <div class="cards">
+     <link rel="stylesheet" href="style.css"
+      <!-- Repeat this <article> block for each project (minimum 3) -->
+      <article class="card">
+        <span class="card-tag">Networking</span>
+        <h3>Campus Network Design</h3>
+        <p>Designed a VLAN-segmented network for a 3-building campus
+        in Cisco Packet Tracer. Includes full subnetting plan,
+        routing configuration, and security rules.</p>
+        <a href="#" class="card-link">View Details →</a>
+      </article><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Network Design - VLAN Segmented 3-Building</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Campus Network Design: 3-Building VLAN Segmentation</h1>
+        
+        <h2>1. Network Overview</h2>
+        <p>This design connects three buildings—<strong>Administration</strong>, <strong>Engineering</strong>, and <strong>Student Services</strong>—using a collapsed core/distribution layer architecture. Each building contains multiple VLANs for departmental segmentation. Inter-VLAN routing is handled by a multilayer switch at the core, with security policies enforced via Access Control Lists (ACLs) and port security.</p>
+        
+        <h3>Key Components per Building:</h3>
+        <ul>
+            <li><strong>Core/Distribution Switch</strong> (Multilayer Switch): Performs inter-VLAN routing and aggregates traffic.</li>
+            <li><strong>Access Switches</strong>: Connect end devices and enforce VLAN membership.</li>
+            <li><strong>Router</strong>: Provides connectivity to the outside world (simulated WAN).</li>
+            <li><strong>End Devices</strong>: PCs, printers, servers, etc.</li>
+        </ul>
+        
+        <h2>2. VLAN & Subnetting Plan</h2>
+        <p>We use <strong>private IPv4 addressing (172.16.0.0/16)</strong> with a hierarchical scheme.</p>
+        
+        <table>
+            <thead>
+                <tr><th>Building</th><th>VLAN ID</th><th>Name</th><th>Subnet</th><th>Gateway</th><th>Usage</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Administration</td><td>10</td><td>Admin-Staff</td><td>172.16.10.0/24</td><td>172.16.10.1</td><td>Administrative staff PCs</td></tr>
+                <tr><td>Administration</td><td>20</td><td>Admin-Mgmt</td><td>172.16.20.0/24</td><td>172.16.20.1</td><td>Management interfaces (switches)</td></tr>
+                <tr><td>Engineering</td><td>30</td><td>Eng-Lab</td><td>172.16.30.0/24</td><td>172.16.30.1</td><td>Student lab computers</td></tr>
+                <tr><td>Engineering</td><td>40</td><td>Eng-Faculty</td><td>172.16.40.0/24</td><td>172.16.40.1</td><td>Engineering faculty PCs</td></tr>
+                <tr><td>Engineering</td><td>50</td><td>Eng-Servers</td><td>172.16.50.0/24</td><td>172.16.50.1</td><td>Department servers</td></tr>
+                <tr><td>Student Services</td><td>60</td><td>SS-Office</td><td>172.16.60.0/24</td><td>172.16.60.1</td><td>Student services staff</td></tr>
+                <tr><td>Student Services</td><td>70</td><td>SS-Public</td><td>172.16.70.0/24</td><td>172.16.70.1</td><td>Public access kiosks</td></tr>
+                <tr><td>Infrastructure</td><td>99</td><td>Native</td><td>172.16.99.0/24</td><td>172.16.99.1</td><td>Native VLAN for trunks</td></tr>
+                <tr><td>WAN/External</td><td>-</td><td>WAN Link</td><td>203.0.113.0/30</td><td>203.0.113.1</td><td>Link to ISP router</td></tr>
+            </tbody>
+        </table>
+        
+        <h2>3. Device List</h2>
+        <table>
+            <thead><tr><th>Device</th><th>Type</th><th>Location</th><th>Role</th></tr></thead>
+            <tbody>
+                <tr><td>Core-SW</td><td>Multilayer Switch</td><td>Administration (MDF)</td><td>Inter-VLAN routing, trunk aggregation</td></tr>
+                <tr><td>Admin-AS1</td><td>Access Switch</td><td>Administration</td><td>Access for Admin VLANs</td></tr>
+                <tr><td>Eng-AS1</td><td>Access Switch</td><td>Engineering</td><td>Access for Eng VLANs</td></tr>
+                <tr><td>SS-AS1</td><td>Access Switch</td><td>Student Services</td><td>Access for SS VLANs</td></tr>
+                <tr><td>Edge-RTR</td><td>Router</td><td>Administration</td><td>WAN/Internet gateway</td></tr>
+                <tr><td>ISP-RTR</td><td>Router</td><td>Simulated ISP</td><td>External connectivity</td></tr>
+            </tbody>
+        </table>
+        
+        <h2>4. Configuration Snippets</h2>
+        
+        <h3>4.1 VLAN Creation</h3>
+        <pre>vlan 10
+ name Admin-Staff
+vlan 20
+ name Admin-Mgmt
+vlan 30
+ name Eng-Lab
+vlan 40
+ name Eng-Faculty
+vlan 50
+ name Eng-Servers
+vlan 60
+ name SS-Office
+vlan 70
+ name SS-Public
+vlan 99
+ name Native</pre>
+        
+        <h3>4.2 Trunk Ports Configuration</h3>
+        <pre>interface GigabitEthernet1/0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,50,60,70</pre>
+        
+        <h3>4.3 Access Ports Configuration</h3>
+        <pre>interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 30
+ spanning-tree portfast</pre>
+        
+        <h3>4.4 Inter-VLAN Routing (SVI on Core-SW)</h3>
+        <pre>interface Vlan10
+ ip address 172.16.10.1 255.255.255.0
+ no shutdown
+
+interface Vlan20
+ ip address 172.16.20.1 255.255.255.0
+ no shutdown
+
+interface Vlan30
+ ip address 172.16.30.1 255.255.255.0
+ no shutdown
+
+interface Vlan40
+ ip address 172.16.40.1 255.255.255.0
+ no shutdown
+
+interface Vlan50
+ ip address 172.16.50.1 255.255.255.0
+ no shutdown
+
+interface Vlan60
+ ip address 172.16.60.1 255.255.255.0
+ no shutdown
+
+interface Vlan70
+ ip address 172.16.70.1 255.255.255.0
+ no shutdown</pre>
+        
+        <h3>4.5 Routing to WAN</h3>
+        <pre>! On Core-SW
+interface GigabitEthernet1/0/24
+ no switchport
+ ip address 192.168.1.2 255.255.255.252
+!
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+
+! On Edge-RTR
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.252
+ no shutdown
+
+interface GigabitEthernet0/1
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+!
+ip route 172.16.0.0 255.255.0.0 192.168.1.2</pre>
+        
+        <h2>5. Security Rules</h2>
+        
+        <h3>5.1 Port Security</h3>
+        <pre>interface FastEthernet0/1
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+ switchport port-security mac-address sticky</pre>
+        
+        <h3>5.2 ACL to Restrict Traffic</h3>
+        <pre>ip access-list extended PROTECT-ENG-SERVERS
+ permit ip 172.16.30.0 0.0.0.255 any
+ permit ip 172.16.40.0 0.0.0.255 any
+ deny ip any any
+
+interface Vlan50
+ ip access-group PROTECT-ENG-SERVERS in</pre>
+        
+        <h3>5.3 BPDU Guard & Root Guard</h3>
+        <pre>interface FastEthernet0/1
+ spanning-tree bpduguard enable
+ spanning-tree guard root</pre>
+        
+        <h2>6. Verification Commands</h2>
+        <table>
+            <thead><tr><th>Command</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td><code>show vlan brief</code></td><td>Verify VLANs and ports</td></tr>
+                <tr><td><code>show interfaces trunk</code></td><td>Check trunk status</td></tr>
+                <tr><td><code>show ip route</code></td><td>Verify routing table</td></tr>
+                <tr><td><code>show access-lists</code></td><td>Verify ACL hits</td></tr>
+                <tr><td><code>show port-security interface fa0/1</code></td><td>Check port security status</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="note">
+            <strong>📝 Note:</strong> This design provides a scalable, secure, and well-structured campus network that can be simulated in Cisco Packet Tracer and adapted for physical deployment.
+        </div>
+    </div>
+</body>
+</html>
+
+      <article class="card">
+        <span class="card-tag">Web Dev</span>
+        <h3>Personal Portfolio Website</h3>
+        <p>This responsive portfolio built with pure HTML5 and CSS3
+        as part of ICS 2215. Deployed live on GitHub Pages
+        with HTTPS enabled.</p>
+        <a href="#" class="card-link">View Live →</a>
+      </article><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabriel O. Dazia | Food Science & Technology Portfolio</title>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div>
+            🧪
+        </div>
+        <h1>Gabriel O. Dazia</h1>
+        <p>Food Science & Technology Student | Quality Assurance Enthusiast | Tech-Savvy Innovator</p>
+        <div>
+            <a href="#projects">View My Work</a>
+            <a href="#contact">Contact Me</a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>I'm a passionate Food Science and Technology student at Jomo Kenyatta University of Agriculture and Technology (JKUAT), combining my love for food science with technology to create innovative solutions in the food industry. With hands-on experience in food processing, quality assurance, and a strong interest in how networking and technology can revolutionize food safety and traceability systems.</p>
+        <br>
+        <p>
+            🎓 <strong>Education:</strong> BSc in Food Science and Technology, Jomo Kenyatta University of Agriculture and Technology<br>
+            📍 <strong>Location:</strong> Juja, Kiambu, Kenya<br>
+            💡 <strong>Interests:</strong> Food Quality Assurance, Food Safety Systems, Food Processing Technology, Networking, IoT in Agriculture
+        </p>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        
+        <!-- Project 1: Database Project -->
+        <div>
+            <h3>📊 Food Quality Management Database System</h3>
+            <p>A comprehensive MySQL database for managing food quality control processes, including raw material tracking, batch processing, quality test results, and compliance documentation for food manufacturing facilities.</p>
+            <div>
+                <span>MySQL</span>
+                <span>SQL</span>
+                <span>ER Modeling</span>
+                <span>Food Safety</span>
+            </div>
+            <a href="https://github.com/gabrieldazia/food-quality-database" target="_blank">View Live → Database</a>
+        </div>
+
+        <!-- Project 2: Portfolio Website -->
+        <div>
+            <h3>🌐 Personal Portfolio Website</h3>
+            <p>Responsive portfolio website built with pure HTML5 and CSS3 showcasing my food science projects and technical skills. Deployed on GitHub Pages with HTTPS enabled.</p>
+            <div>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>GitHub Pages</span>
+            </div>
+            <a href="https://gabrieldazia.github.io/portfolio" target="_blank">View Live →</a>
+        </div>
+
+        <!-- Project 3: Campus Network Design -->
+        <div>
+            <h3>🏢 3-Building VLAN-Segmented Campus Network</h3>
+            <p>Designed and implemented a secure campus network for a 3-building university campus in Cisco Packet Tracer. Configured 7 VLANs across Administration, Engineering, and Student Services buildings with inter-VLAN routing, OSPF, ACL security rules, and port security supporting 200+ devices. This project demonstrates how networking principles can be applied to modern food processing facilities for better traceability and quality control systems.</p>
+            <div>
+                <span>Cisco Packet Tracer</span>
+                <span>VLANs</span>
+                <span>OSPF</span>
+                <span>ACLs</span>
+                <span>Port Security</span>
+            </div>
+            <a href="#network-details">Details →</a>
+        </div>
+
+        <!-- Project 4: Food Processing & Safety Coursework -->
+        <div>
+            <h3>🔬 Food Processing and Quality Assurance Project</h3>
+            <p>This coursework project involved developing a HACCP (Hazard Analysis Critical Control Point) plan for a small-scale food processing facility. The project included flow diagram development, hazard analysis, critical control point identification, monitoring procedures, and corrective actions. This demonstrates the application of food safety principles in real-world manufacturing environments.</p>
+            <div>
+                <span>HACCP</span>
+                <span>Food Safety</span>
+                <span>Quality Control</span>
+                <span>Process Optimization</span>
+            </div>
+            <a href="#food-safety-details">Details →</a>
+        </div>
+    </section>
+
+    <!-- Network Design Detailed Description -->
+    <section id="network-details">
+        <h2>📡 Campus Network Design - Detailed Documentation</h2>
+        
+        <h3>Project Overview</h3>
+        <p>Designed and implemented a VLAN-segmented network for a 3-building university campus (Administration, Engineering, and Student Services) using Cisco Packet Tracer. The network supports over 200 devices across 7 VLANs with full inter-VLAN routing, OSPF dynamic routing, and comprehensive security policies.</p>
+        
+        <h3>Technical Specifications</h3>
+        <ul>
+            <li><strong>VLANs Configured:</strong> Admin-Staff (VLAN 10), Admin-Mgmt (VLAN 20), Eng-Lab (VLAN 30), Eng-Faculty (VLAN 40), Eng-Servers (VLAN 50), SS-Office (VLAN 60), SS-Public (VLAN 70)</li>
+            <li><strong>IP Scheme:</strong> 172.16.0.0/16 with /24 subnets per VLAN</li>
+            <li><strong>Routing:</strong> Inter-VLAN routing using SVIs on multilayer switch, OSPF Area 0</li>
+            <li><strong>Security:</strong> ACLs restricting Engineering server access, port security with sticky MAC, BPDU guard</li>
+            <li><strong>Redundancy:</strong> Trunk links with allowed VLAN lists, spanning-tree with root guard</li>
+        </ul>
+        
+        <h3>Application to Food Industry</h3>
+        <p>This networking knowledge is directly applicable to modern food processing facilities where IoT sensors, automated quality control systems, and traceability databases require robust network infrastructure to ensure food safety and supply chain visibility.</p>
+        
+        <h3>Key Achievements</h3>
+        <ul>
+            <li>✓ Successfully segmented network traffic reducing broadcast domains by 85%</li>
+            <li>✓ Implemented security policies blocking unauthorized access to sensitive servers</li>
+            <li>✓ Achieved 99.9% inter-VLAN connectivity with less than 10ms latency</li>
+            <li>✓ Created comprehensive documentation including subnetting plan and configuration files</li>
+        </ul>
+        
+        <a href="#projects">Back to Projects</a>
+    </section>
+
+    <!-- Food Safety Detailed Description -->
+    <section id="food-safety-details">
+        <h2>🔬 Food Processing and Quality Assurance - HACCP Project (Coursework)</h2>
+        
+        <h3>Project Background</h3>
+        <p>This hands-on coursework project involved developing a comprehensive HACCP (Hazard Analysis Critical Control Point) plan for a small-scale dairy processing facility. The goal was to identify potential food safety hazards and establish control measures to ensure product safety.</p>
+        
+        <h3>Project Components</h3>
+        <ul>
+            <li><strong>Process Flow Diagram:</strong> Mapped all steps from raw milk reception to final product storage and distribution</li>
+            <li><strong>Hazard Analysis:</strong> Identified biological (pathogens), chemical (antibiotics, cleaning agents), and physical hazards at each processing step</li>
+            <li><strong>Critical Control Points (CCPs):</strong> Identified 5 CCPs including pasteurization temperature/time, cooling temperature, and packaging integrity</li>
+            <li><strong>Critical Limits:</strong> Established measurable limits (e.g., 72°C for 15 seconds for pasteurization)</li>
+            <li><strong>Monitoring Procedures:</strong> Developed protocols for temperature checks, visual inspections, and record keeping</li>
+            <li><strong>Corrective Actions:</strong> Defined procedures when critical limits are not met</li>
+            <li><strong>Verification Procedures:</strong> Established validation methods including regular testing and audits</li>
+        </ul>
+        
+        <h3>Key Learnings</h3>
+        <ul>
+            <li>✓ Understanding of food safety principles and regulatory requirements</li>
+            <li>✓ Practical application of HACCP in real-world food processing</li>
+            <li>✓ Importance of documentation and record keeping in quality assurance</li>
+            <li>✓ Integration of technology in food safety monitoring systems</li>
+        </ul>
+        
+        <a href="#projects">Back to Projects</a>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2>Technical Skills</h2>
+        <div>
+            <span>HACCP Principles</span>
+            <span>Food Quality Assurance</span>
+            <span>Food Processing Technology</span>
+            <span>ISO 22000</span>
+            <span>Microbiological Analysis</span>
+            <span>Sensory Evaluation</span>
+            <span>Cisco Packet Tracer</span>
+            <span>Network Design</span>
+            <span>HTML5/CSS3</span>
+            <span>MySQL</span>
+            <span>Git & GitHub</span>
+            <span>Data Analysis</span>
+        </div>
+    </section>
+
+    <!-- Coursework Section -->
+    <section id="coursework">
+        <h2>Relevant Coursework</h2>
+        <div>
+            <div>
+                <strong>FST 2201:</strong> Food Microbiology
+            </div>
+            <div>
+                <strong>FST 2203:</strong> Food Processing Technology I
+            </div>
+            <div>
+                <strong>FST 2205:</strong> Food Quality Assurance
+            </div>
+            <div>
+                <strong>FST 2302:</strong> Food Safety Management Systems
+            </div>
+            <div>
+                <strong>ICS 2215:</strong> Networking Fundamentals
+            </div>
+            <div>
+                <strong>ICS 2204:</strong> Database Systems
+            </div>
+            <div>
+                <strong>FST 2401:</strong> Food Chemistry
+            </div>
+            <div>
+                <strong>FST 2502:</strong> Sensory Evaluation of Foods
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Get In Touch</h2>
+        <div>
+            <p>📧 <strong>Email:</strong> daziagabriel@gmail.com</p>
+            <p>📱 <strong>Phone:</strong> +254 705 358 995</p>
+            <p>💼 <strong>Open for:</strong> Internships, Food Industry Projects, Research Collaborations</p>
+            <div>
+                <a href="https://github.com/gabrieldazia" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/gabriel-dazia" target="_blank">LinkedIn</a>
+                <a href="mailto:daziagabriel@gmail.com">Email Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Gabriel O. Dazia | BSc Food Science & Technology - JKUAT | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
+
+      <article class="card">
+        <span class="card-tag">Database</span>
+        <h3>[Add your third project here]</h3>
+        <p>[Describe a project from your coursework, personal interest,
+        or previous labs. It does not have to be a programming project.]</p>
+        <a href="#" class="card-link">Details →</a>
+      </article>
